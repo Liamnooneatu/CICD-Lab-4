@@ -20,17 +20,14 @@ class UserDB(Base):
 
 class ProjectDB(Base):
     __tablename__ = "projects"
-
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String, nullable=False)
     description: Mapped[str] = mapped_column(String, nullable=True)
     owner_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
-
     owner: Mapped["UserDB"] = relationship(back_populates="projects")
 
 class CourseDB(Base):
     __tablename__ = "courses"
-
     id: Mapped[int] = mapped_column(primary_key=True)
     code: Mapped[str] = mapped_column(unique=True)
     name: Mapped[str] = mapped_column(nullable=False)
